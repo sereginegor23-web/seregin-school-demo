@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Сегодня — Школа Егора Серегина</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('es-theme')||'light'}catch{}</script>
+<style>
+*{box-sizing:border-box}
+:root{--page:#faf8f3;--paper:#fff;--text:#292d2b;--green:#365c49;--on:#fff;--soft:#e7ede2;--muted:#636a64;--line:#dedfd6;--sand:#f2e3c6;--blue:#dce8f1;--rust:#a3442a;--grid:#905b1911;--curve:17px;--serif:Georgia,'Times New Roman',serif}
+[data-theme=dark]{color-scheme:dark;--page:#1d2422;--paper:#27312d;--text:#f7f1e5;--green:#aadaba;--on:#1b3026;--soft:#35483e;--muted:#c3ccc8;--line:#44544c;--sand:#39362e;--blue:#30434d;--rust:#ffb599;--grid:#eedda511}
+[data-theme=winter]{--page:#f6faf9;--paper:#fff;--text:#183d3a;--green:#155748;--soft:#e0eee9;--line:#d6e5e1;--sand:#d7e9ed;--grid:#346e7a12}
+body{margin:0;background:var(--page);color:var(--text);font:16px/1.48 'Inter','Segoe UI',Arial,sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}button,select{cursor:pointer;min-height:44px;border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:550;font-size:14px}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+button:hover,select:hover{filter:brightness(.93);text-decoration:underline;text-underline-offset:4px}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.bar,nav,.row,.end,.heading,.theme,.tabs,.demo,.foot,.between{display:flex;align-items:center;gap:16px}
+.bar,.between,.heading,.foot{justify-content:space-between}
+.bar{max-width:1260px;padding:0 40px;height:82px;margin:auto}
+.brand{font-size:19px;letter-spacing:-.7px;font-weight:700;gap:12px;line-height:1.12;text-align:left}
+.brand svg{width:43px;height:auto;flex:none}
+nav{height:100%;gap:30px}
+nav button{height:100%;color:var(--muted);position:relative;font-size:15px}
+nav .current{color:var(--green)}
+.current:after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--green);border-radius:4px}
+.profile{width:44px;border-radius:50%;background:#c9d9c2;color:#234230;font-size:14px;letter-spacing:.5px}
+.demo{background:var(--page);border:1px solid var(--line);border-radius:24px;padding:0 14px;gap:7px}
+main,.foot{width:min(1080px,90%);margin:auto}
+main{padding:55px 0 42px;min-height:630px}
+.heading{align-items:flex-start;position:relative}
+small,.caps{color:var(--green);font-size:12px;font-weight:700;letter-spacing:1.65px;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1,h2{font-family:var(--serif);font-weight:400;line-height:1.06;letter-spacing:-.035em}
+h1{font-size:clamp(39px,4.6vw,63px);margin-top:11px}
+h2{font-size:clamp(33px,3.2vw,45px)}h3{font-size:23px;letter-spacing:-.75px;font-weight:600}
+.theme{border-radius:24px;background:var(--soft);color:var(--green);position:relative;gap:0}
+.theme select{appearance:none;padding:0 37px 0 44px;border-radius:24px}
+.theme svg{position:absolute;pointer-events:none;left:15px}
+.theme svg:last-child{left:auto;right:13px;width:15px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);margin:38px 0 43px;gap:10px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.week button{border-radius:13px;gap:12px;font-size:16px;height:57px;font-weight:450}
+.week strong{font-size:19px;font-weight:600}
+.week button:hover,.plain:hover{background:var(--soft)}
+.week .active,.week .active:hover,.primary{background:var(--green);color:var(--on)}
+.columns{display:grid;grid-template-columns:1.08fr 1fr;gap:6%;align-items:start}
+.plan{padding:7px 0}
+.plan h3{margin-bottom:20px}
+.task{width:100%;min-height:83px;text-align:left;border-top:1px solid var(--line);justify-content:flex-start;gap:15px;font-size:16px;line-height:1.35;font-weight:550}
+.task:last-child{border-bottom:1px solid var(--line)}
+.task span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.task .tag{font-weight:450;font-size:14px;margin-left:auto;color:var(--muted);text-align:right;white-space:nowrap}
+.badge{display:grid;place-items:center;flex:none;width:40px;height:40px;background:var(--soft);color:var(--green);border-radius:12px}
+.code{background:var(--blue);color:var(--text)}.time{background:var(--sand);color:var(--rust)}
+.book{overflow:hidden;position:relative;border-radius:var(--curve);padding:33px 34px 35px;background-color:var(--sand);background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px);background-size:23px 23px;isolation:isolate}
+.book h2{margin:21px 0 15px;max-width:80%;font-size:clamp(36px,3.35vw,49px)}
+.book p{font-size:15px}
+.primary,.secondary,.plain{padding:0 19px;min-height:47px;border-radius:11px;font-size:15px}
+.primary{gap:19px}.primary:hover{filter:brightness(1.09);text-decoration:none}
+.secondary{background:var(--soft);color:var(--green)}
+.book button{margin-top:36px}
+.art{position:absolute;bottom:2px;right:0;width:42%;max-height:162px;color:var(--green);z-index:-1}
+.foot{border-top:1px solid var(--line);padding:16px 0 32px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.foot button{font-size:13px;color:var(--muted)}
+.tabs,.row,.end{flex-wrap:wrap}.end{justify-content:flex-end}
+.panel,dialog{background:var(--paper);padding:28px;border:1px solid var(--line);border-radius:var(--curve);color:var(--text);min-width:0}
+dialog{width:min(435px,94%);box-shadow:0 18px 70px #0002}
+dialog::backdrop{background:#15251d55}
+dialog .task{min-height:60px}
+.panel h3,dialog h3{margin-bottom:14px}.panel p,dialog p{margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.sub{font-size:14px;color:var(--muted)}
+.workspace{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:26px;margin-top:30px;align-items:start}
+.workspace aside{display:grid;gap:18px;min-width:0}
+.strip{background:var(--soft);border-radius:12px;padding:16px 20px;white-space:pre-wrap;overflow-wrap:anywhere}
+label.field{display:block;font-weight:600;margin:18px 0 7px}
+textarea,input[type=text]{width:100%;display:block;padding:14px;border:1px solid var(--muted);border-radius:10px;background:var(--page);resize:vertical;min-height:48px}
+.math{font:clamp(28px,3vw,40px) var(--serif);margin:22px 0;overflow-wrap:anywhere}
+pre{background:var(--page);padding:16px;overflow:auto;border-radius:10px}
+.status{color:var(--green);font-size:14px;font-weight:600}
+.error{color:var(--rust);font-size:14px}
+summary{cursor:pointer;padding:12px 0;color:var(--green);font-weight:600}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.steps button{width:44px;border:1px solid var(--line);border-radius:50%}
+.checked{background:var(--soft);color:var(--green)}
+.lights{position:absolute;top:-55px;left:39%;width:35%;max-width:350px;pointer-events:none}
+#storage{font-size:13px;text-align:center;background:var(--sand)}
+@media(max-width:1050px){
+.bar{padding:0 4%}nav{gap:18px}nav button{font-size:14px}nav .ico{display:none}.columns{gap:4%}.book{padding:27px}.task{font-size:15px;gap:11px}.art{width:36%}.brand{font-size:17px}.workspace{grid-template-columns:1.5fr 1fr}
+}
+@media(max-width:850px){
+.bar{height:69px}.demo{padding:0 11px}.end{gap:9px}nav{position:fixed;bottom:0;left:0;right:0;background:var(--paper);height:68px;border-top:1px solid var(--line);justify-content:space-around;z-index:5;gap:0}nav .ico{display:block}nav button{flex-direction:column;font-size:12px;gap:3px;flex:1}.current:after{bottom:auto;top:0;left:25%;right:25%}body{padding-bottom:72px}.book{padding:22px}.book h2{font-size:32px}.book p{font-size:13px}.task{min-height:69px;font-size:14px}.task .tag{font-size:13px}.workspace{grid-template-columns:1fr}.badge{width:34px;height:34px}.week button{flex-direction:column;gap:1px;font-size:14px;height:64px}.week strong{font-size:17px}main{padding-top:32px;min-height:0}.week{margin:25px 0;padding-bottom:17px}.lights{top:-32px;left:44%;width:28%}
+}
+@media(max-width:720px){
+.columns{grid-template-columns:1fr;gap:22px}.book{padding:25px}.book h2{margin:13px 0;font-size:35px}.book button{margin-top:24px}.art{width:35%;max-height:119px}.task{min-height:60px;font-size:15px}.plan{padding:0}.plan h3{margin-bottom:10px}h3{font-size:20px}.week{gap:3px}.week button{border-radius:11px}.brand{font-size:16px;max-width:192px;gap:8px}.brand svg{width:33px}.demo{font-size:12px;gap:3px}.demo .ico{width:16px}.profile{display:none}.heading{gap:0;display:block}.heading .theme{position:absolute;top:-12px;right:0}.theme select{font-size:12px;padding:0 25px 0 32px}.theme svg{left:10px;width:16px}.theme svg:last-child{right:7px;width:13px}.caps,small{font-size:10px;letter-spacing:1px}.lights{display:none}.heading h1{margin-top:20px}.foot{gap:1px}.foot .row{gap:12px}.panel,dialog{padding:19px}.workspace{gap:14px;margin-top:21px}.workspace h3{font-size:19px}.between{flex-wrap:wrap;gap:6px}.row{gap:9px}.plain{padding:0 6px}.primary,.secondary{padding:0 14px;font-size:14px}
+}
+@media(max-width:410px){.book{padding:20px}.task{font-size:14px;gap:9px}.task .tag{font-size:12px}.book h2{font-size:30px}.art{width:32%;bottom:-1px}.book p{font-size:12px}.brand{max-width:165px}.heading small{font-size:9px;letter-spacing:.65px}.week button{font-size:12px}.demo{padding:0 9px}}
+</style></head>
+<body><header id="head"></header><div id="storage" role="status"></div><main id="app"></main><footer class="foot" id="foot"></footer><dialog id="modal"></dialog>
+<script>
+const $=q=>document.querySelector(q),app=$('#app'),modal=$('#modal'),brand='Школа Егора Серегина';
+const logo=`<svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 318 216" role="img" aria-label="Школа Егора Серегина"><g fill="var(--green)"><path d="M1 7Q96 -14 153 31L153 69Q115 41 56 41V72Q104 71 136 88V127Q103 111 56 112V142Q124 140 153 171L159 215Q96 173 1 194Z"/><path d="M160 215L160 65Q161 12 226 3Q265 -4 317 7V54C255 20 195 50 195 101C195 156 264 177 317 131V194Q228 175 160 215Z"/></g></svg>`;
+const icons={home:'M3 10 12 3 21 10V21H15V14H9V21H3Z',book:'M12 6Q6 3 2 5V19Q6 17 12 20Q18 17 22 19V5Q18 3 12 6V20',date:'M4 5H20V21H4ZM8 3V7M16 3V7M4 10H20M8 14H9M14 14H15M8 17H9',down:'m6 9 6 6 6-6',right:'M4 12H20M13 5L20 12 13 19',back:'M20 12H4M11 5L4 12 11 19',sun:'M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6 6M18 18L19 19M5 19L6 18M18 6L19 5M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12',moon:'M20 15A9 9 0 0 1 9 3A9.2 9.2 0 1 0 20 15Z',snow:'M12 2V22M3 7L21 17M3 17L21 7M9 4L12 7L15 4M9 20L12 17L15 20',math:'M3 19Q7 19 10 6T17 4M7 10H15M14 14L21 21M21 14L14 21',code:'M7 6L1 12 7 18M17 6L23 12 17 18M14 4L10 20',time:'M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 7V12L16 14',close:'M5 5L19 19M19 5L5 19',check:'M4 12L9 17L20 6',hint:'M9 17C9 14 5 14 5 9A7 7 0 0 1 19 9C19 14 15 14 15 17ZM10 21H14',reset:'M4 10A8.5 8.5 0 1 1 5 17M4 4V10H10'};
+const icon=n=>'<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="'+icons[n]+'"/></svg>';
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const btn=(a,t,c='')=>'<button type="button" class="'+c+'" data-act="'+a+'">'+t+'</button>';
+const initial=()=>({jobs:{},day:2,view:'home',id:'a4',lab:false,assigned:false,learner:'Саша',teacher:false});
+let state=initial(),theme=document.documentElement.dataset.theme||'light';
+try{state=JSON.parse(localStorage.getItem('es-d01-v1'))||state}catch{}
+function save(){try{localStorage.setItem('es-d01-v1',JSON.stringify(state));localStorage.setItem('es-theme',theme);return true}catch{$('#storage').textContent='Хранилище недоступно. Изменения сохраняются только до закрытия страницы.';return false}}
+const job=id=>state.jobs[id]??={draft:'',attempts:[],comment:'',hint:0};
+const last=id=>job(id).attempts.at(-1),status=id=>last(id)?.state||'draft';
+const subjects={a:'Квадратные уравнения',p:'Циклы в Python',b:'Квадратные уравнения'};
+const groups={a:['a1','a2','a3','a4','a5'],p:['p1','p2','p3'],b:['b1','b2']};
+const tasks={
+ a1:['x² = 16','Вспомни оба числа с квадратом 16.','−4 и 4'],a2:['x² − 6x = 0','Вынеси x за скобки.','0 и 6'],a3:['x² + 6x + 9 = 0','Выдели полный квадрат.','−3'],
+ a4:['x² − 7x + 10 = 0','Если x² − 7x + 10 = (x − a)(x − b), чему равны a + b и a · b?','2 и 5','Подбери пару делителей числа 10, сумма которых равна 7.'],
+ a5:['x² − 9 = 0','Как представить 9 в виде квадрата?','−3 и 3','Применяй разность квадратов.'],
+ p1:['for i in range(3):\n    print(i)','С какого числа начинается range(3)?','0, 1, 2'],
+ p2:['for i in range(2, 8, 2):\n    print(i)','Третий аргумент задаёт шаг.','2, 4, 6'],
+ p3:['s = 0\nfor i in range(4):\n    s += i\nprint(s)','Выпиши все значения i и сложи их.','6']};
+tasks.b1=tasks.a4;tasks.b2=tasks.a5;
+function seed(){for(const id of groups.a.slice(0,3))if(!last(id))job(id).attempts.push({value:tasks[id][2],state:'done',note:'Верно.'})}
+const labels={draft:'Черновик',wait:'На проверке',fix:'Нужно исправить',done:'Принято'};
+const dates=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+const schedule=[['a'],['p'],['a','p','t'],['a'],['p','t'],[],[]];
+const available=()=>state.lab?(state.assigned&&state.learner==='Саша'?['b']:[]):['a','p'];
+function next(g){return (['fix','draft','wait'].map(v=>groups[g].find(id=>status(id)===v)).find(Boolean)||groups[g].at(-1))}
+const done=g=>groups[g].filter(id=>status(id)==='done').length;
+function themeControl(){return '<label class="theme">'+icon({light:'sun',dark:'moon',winter:'snow'}[theme])+'<select aria-label="Тема оформления">'+Object.entries({light:'Светлая',dark:'Тёмная',winter:'Новогодняя'}).map(([v,n])=>'<option value="'+v+'" '+(theme===v?'selected':'')+'>'+n+'</option>').join('')+'</select>'+icon('down')+'</label>'}
+function art(){
+ if(theme==='winter')return `<svg class="art" viewBox="0 0 200 160" aria-hidden="true"><path fill="white" d="M0 145Q42 121 106 140T200 130V160H0Z"/>${[35,162,100].map((x,i)=>'<g transform="translate('+x+' '+(i===2?18:63)+') scale('+(i===2?1:.6)+')"><path d="M0 0L-29 49H-16L-40 83H-25L-51 119Q0 130 51 119L25 83H40L16 49H29Z" fill="'+(i===2?'#22614c':'#80aca0')+'"/><path d="M-25 49 Q0 57 25 49M-36 83Q0 93 36 83" fill="none" stroke="white" stroke-width="4"/></g>').join('')}<path fill="#edac3d" d="M100 2L105 12L116 14L108 22L110 33L100 28L90 33L92 22L84 14L95 12Z"/>${[[-8,60],[15,84],[-16,88],[0,110],[28,126],[-23,126]].map(([x,y],i)=>'<circle cx="'+(100+x)+'" cy="'+y+'" r="4" fill="'+(i%2?'#ffc44f':'#fd9572')+'"/>').join('')}</svg>`;
+ return `<svg class="art" viewBox="0 0 208 169" aria-hidden="true"><circle cx="112" cy="86" r="73" fill="var(--paper)" opacity=".49"/><g stroke="currentColor" fill="none" stroke-linecap="round"><path opacity=".6" stroke-width="1.5" d="M12 95H197l-6-4m6 4-6 4M97 158V9l-4 6m4-6 4 6"/><path d="M38 20Q112 257 186 20" stroke-width="4"/><g fill="#eeb562" stroke-width="2.5"><circle cx="67" cy="95" r="6"/><circle cx="157" cy="95" r="6"/></g></g><path fill="#dd9441" d="M24 46Q25 60 37 61Q25 62 24 76Q23 62 11 61Q23 60 24 46M177 117Q178 127 187 128Q178 129 177 139Q176 129 167 128Q176 127 177 117"/></svg>`
+}
+function head(){
+ const teacher=state.teacher;
+ $('#head').innerHTML='<div class="bar">'+btn('home',logo+brand,'brand')+'<nav aria-label="Разделы">'+(teacher?btn('queue',icon('book')+'Проверка','current'):['Сегодня','Задания','Календарь'].map((name,i)=>btn(['home','all','calendar'][i],icon(['home','book','date'][i])+name,((state.view==='home'&&i===0)||(state.view!=='home'&&i===1))?'current':'')).join(''))+'</nav><div class="end">'+btn('role','Демо · '+(teacher?'Учитель':state.learner)+icon('down'),'demo')+btn('role',teacher?'ЕС':state.learner==='Лера'?'ЛА':'СА','profile')+'</div></div>';
+ $('#foot').innerHTML='<span>Демо · '+(state.lab?'Практика из двух задач':'Личный ежедневник')+'</span><div class="row">'+btn('switch',state.lab?'К ежедневнику':'Две задачи')+btn('reset',icon('reset')+'Сбросить')+'</div>';
+}
+const topLine=(label,title)=>'<div class="heading"><div><small>'+label+'</small><h1>'+title+'</h1></div>'+themeControl()+'</div>';
+function taskRow(g){
+ const clock=g==='t',id=clock?'':next(g),fix=!clock&&status(id)==='fix';
+ return btn(clock?'lesson':'go:'+id,'<span class="badge '+(clock?'time':g==='p'?'code':'')+'">'+icon(clock?'time':g==='p'?'code':'math')+'</span><span>'+(clock?'Занятие по математике':subjects[g])+(fix?'<br><span class="error">Нужно исправить</span>':'')+'</span><span class="tag">'+(clock?'17:00':done(g)+' из '+groups[g].length)+'</span>','task')
+}
+const week=()=>'<div class="week" aria-label="14–20 сентября">'+dates.map((day,i)=>'<button data-act="day:'+i+'" aria-pressed="'+(state.day===i)+'" aria-label="'+day+', '+(14+i)+' сентября" class="'+(state.day===i?'active':'')+'">'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'][i]+' <strong>'+(14+i)+'</strong></button>').join('')+'</div>';
+function lights(){return theme==='winter'?`<svg class="lights" viewBox="0 0 310 90" aria-hidden="true"><path d="M0 0Q155 112 310 0" fill="none" stroke="#246054" stroke-width="1.7"/>${Array.from({length:11},(_,i)=>{let u=(i+1)/12;return '<g transform="translate('+310*u+' '+224*u*(1-u)+')"><path d="M0 0V10" stroke="#155748" stroke-width="2"/><rect x="-5" y="7" width="10" height="14" rx="5" fill="'+['#d39b3d','#ab4234','#347b61'][i%3]+'"/></g>'}).join('')}</svg>`:''}
+function home(){
+ let d=state.day,list=state.lab?available():schedule[d],g=list.find(v=>v!=='t'&&status(next(v))!=='done')||list[0],id=g&&g!=='t'?next(g):'';
+ let card=id?'<article class="book"><small>'+(g==='p'?'Информатика':'Алгебра')+' &nbsp; / &nbsp; 8 класс</small><h2>'+subjects[g]+'</h2><p>Решено '+done(g)+' из '+groups[g].length+' · '+(g==='p'?'Сдать до пятницы':'Сдать до четверга')+'</p>'+btn('go:'+id,({draft:'Продолжить',wait:'Мой ответ',fix:'Исправить',done:'Посмотреть'})[status(id)]+icon('right'),'primary')+art()+'</article>':'';
+ let greeting=d===2?'Привет, '+state.learner+'!':dates[d]+', '+(14+d)+' сентября';
+ return topLine(dates[d]+', '+(14+d)+' сентября',greeting).replace('<div><small>',lights()+'<div><small>')+week()+'<div class="columns"><section class="plan"><div class="between"><h3>План на день</h3>'+(d===2?'':btn('home','К сегодняшнему дню','status'))+'</div>'+(list.length?list.map(taskRow).join(''):'<p class="sub">На этот день ничего не назначено.</p>')+'</section>'+card+'</div>'
+}
+function question(id){
+ let v=tasks[id][0];
+ return id[0]==='p'?'<p>Что выведет программа?</p><pre>'+esc(v)+'</pre>':'<p>Найди все корни уравнения. Объясни, как ты их получил.</p><div class="math">'+v+'</div>'
+}
+function historyBlock(id){
+ let list=job(id).attempts;
+ return list.length?'<section class="panel"><h3>Попытки</h3>'+list.map((a,i)=>'<details><summary>№ '+(i+1)+' · '+labels[a.state]+'</summary><p>'+esc(a.value)+'</p>'+(a.note?'<p class="strip">'+esc(a.note)+'</p>':'')+'</details>').reverse().join('')+'</section>':''
+}
+const sample='Образец решения · x² − 9 = (x − 3)(x + 3) = 0. Отсюда x = 3 или x = −3.';
+function solve(){
+ const id=state.id,g=id[0],j=job(id),prev=last(id),edit=['draft','fix'].includes(status(id)),ids=groups[g];
+ const steps=ids.map(other=>btn('go:'+other,other.slice(1),other===id?'primary':status(other)==='done'?'checked':'')).join('');
+ let note=prev?.note?'<div class="strip"><b>Комментарий преподавателя</b><p>'+esc(prev.note)+'</p></div>':'';
+ let panel='<section class="panel"><div class="between"><small>Задача '+id[1]+' из '+ids.length+'</small><span class="status">'+labels[status(id)]+'</span></div>'+question(id)+note;
+ if(edit){
+ panel+='<label for="draft" class="field">'+(id==='b1'?'Корни через пробел':'Твоё решение')+'</label><textarea rows="4" id="draft" maxlength="4000" placeholder="Напиши ответ…">'+esc(j.draft)+'</textarea>'+(id==='b2'?btn('attach',j.attached?'Убрать образец решения':'Приложить образец решения','status')+(j.attached?'<p class="strip">'+sample+'</p>':''):'')+'<p class="error" id="error" role="alert"></p><div class="between"><span id="saved" class="sub">'+(j.draft?'Черновик сохранён':'Ответ сохранится автоматически')+'</span>'+btn('send',prev?'Сдать повторно':'Сдать на проверку','primary')+'</div>'
+ }else{
+ panel+='<p class="strip">'+esc(prev.value)+'</p>'+(status(id)==='wait'?'<p>Решение передано преподавателю.</p>'+btn('teacher','Перейти к проверке','secondary'):btn(next(g)!==id&&done(g)<ids.length?'go:'+next(g):'home',done(g)<ids.length?'Следующая задача':'К ежедневнику','primary'))
+ }
+ let hints=tasks[id].filter((_,i)=>[1,3].includes(i));
+ return topLine('Задания · '+(g==='p'?'Информатика':'Алгебра'),subjects[g])+'<div class="workspace">'+panel+'</section><aside><section class="panel"><h3>Задачи</h3><div class="steps">'+steps+'</div><div class="sub">Принято '+done(g)+' из '+ids.length+'</div></section>'+(edit?'<section class="panel"><h3>Подсказка</h3>'+hints.slice(0,j.hint).map(s=>'<p>'+s+'</p>').join('')+(j.hint<hints.length?btn('hint',icon('hint')+(j.hint?'Ещё подсказка':'Показать подсказку'),'secondary'):'')+'</section>':'')+historyBlock(id)+'</aside></div>'
+}
+function queue(){
+ const ids=state.lab?groups.b:groups.a.concat(groups.p);
+ const waiting=ids.filter(id=>status(id)==='wait');
+ let id=waiting.includes(state.id)?state.id:waiting[0],j=id?job(id):null;
+ let title=topLine('Демо · преподаватель','Проверка работ');
+ if(state.lab&&!state.assigned)return title+'<div class="panel" style="margin-top:24px"><h3>Квадратные уравнения</h3><p>Две задачи · 8 класс · Получатель — Саша</p>'+btn('assign','Назначить Саше','primary')+'</div>';
+ let card=id?'<section class="panel"><small>Саша · 8 класс · Задача '+id[1]+'</small>'+question(id)+'<h3>Попытка № '+j.attempts.length+'</h3><p class="strip">'+esc(last(id).value)+'</p><details><summary>Эталонный ответ</summary>'+esc(tasks[id][2])+'</details><label class="field" for="comment">Комментарий для Саши</label><textarea maxlength="3000" rows="3" id="comment" placeholder="Что получилось и что стоит уточнить?">'+esc(j.comment)+'</textarea><p id="error" class="error" role="alert"></p><div class="row">'+btn('return','Вернуть на доработку','secondary')+btn('accept','Принять','primary')+'</div></section>':'<section class="panel"><h3>Все работы проверены</h3><p>Новых решений в очереди нет.</p>'+btn('student','В кабинет Саши','primary')+'</section>';
+ return title+'<div class="workspace">'+card+'<aside><section class="panel"><h3>В очереди · '+waiting.length+'</h3>'+waiting.map(i=>btn('review:'+i,subjects[i[0]]+' · № '+i[1],'task')).join('')+btn('student','В кабинет Саши','status')+'</section>'+(id?historyBlock(id):'')+'</aside></div>'
+}
+function draw(scroll=true){
+ seed();document.documentElement.dataset.theme=theme;head();
+ app.innerHTML=state.teacher?queue():state.view==='home'?home():state.view==='all'?topLine('8 класс','Задания')+'<section class="plan" style="margin-top:32px">'+(available().map(taskRow).join('')||'Назначенных работ нет.')+'</section>':solve();
+ document.title=(state.teacher?'Проверка':state.view==='home'?'Сегодня':state.view==='all'?'Задания':subjects[state.id[0]])+' — '+brand;
+ save();if(scroll)window.scrollTo(0,0)
+}
+function popup(title,body){modal.innerHTML='<div class="between"><h3>'+title+'</h3><button data-act="close" aria-label="Закрыть" class="plain">'+icon('close')+'</button></div>'+body;if(!modal.open)modal.showModal()}
+function selected(){let ids=state.lab?groups.b:groups.a.concat(groups.p);return ids.find(i=>i===state.id&&status(i)==='wait')||ids.find(i=>status(i)==='wait')}
+document.addEventListener('input',e=>{
+ if(e.target.id==='draft'){job(state.id).draft=e.target.value;$('#saved').textContent=save()?'Черновик сохранён':'До закрытия страницы';$('#error').textContent=''}
+ if(e.target.id==='comment'){job(selected()).comment=e.target.value;save()}
+});
+document.addEventListener('change',e=>{
+ if(e.target.tagName!=='SELECT')return;
+ theme=e.target.value;let inDialog=modal.open;draw(false);if(inDialog)role();(inDialog?modal:app).querySelector('select')?.focus({preventScroll:true})
+});
+function role(){popup('Режим демо',btn('student','Саша · ученик','task')+(state.lab?btn('lera','Лера · ученица','task'):'')+btn('teacher','Егор · преподаватель','task')+'<div class="between"><b>Оформление</b>'+themeControl()+'</div>')}
+document.addEventListener('click',e=>{
+ const action=e.target.closest('[data-act]')?.dataset.act;if(!action)return;
+ const [a,v]=action.split(':');if(modal.open)modal.close();
+ const j=job(state.id);
+ switch(a){
+ case 'close':return;
+ case 'role':role();return;
+ case 'lesson':popup('Математика','<p>'+dates[state.day]+', '+(14+state.day)+' сентября · 17:00 мск</p><p>Подготовь тетрадь и запиши вопросы по домашней работе.</p>');return;
+ case 'calendar':popup('Сентябрь 2026',dates.map((n,i)=>btn('day:'+i,(14+i)+' · '+n+' ('+(state.lab?available().length:schedule[i].length)+')','task')).join(''));return;
+ case 'day':state.day=Number(v);state.view='home';draw(false);return;
+ case 'all':state.view='all';break;
+ case 'home':case 'queue':state.day=2;state.view='home';break;
+ case 'go':state.id=v;state.view='solve';break;
+ case 'review':state.id=v;break;
+ case 'switch':state.lab=!state.lab;state.learner='Саша';state.teacher=state.lab;state.id=state.lab?'b1':'a4';state.day=2;state.view='home';break;
+ case 'assign':state.assigned=true;state.teacher=false;state.view='home';break;
+ case 'teacher':state.teacher=true;break;
+ case 'student':case 'lera':state.teacher=false;state.learner=a==='lera'?'Лера':'Саша';state.view=a==='student'&&available().includes(state.id[0])?'solve':'home';break;
+ case 'hint':j.hint++;draw(false);return;
+ case 'attach':j.attached=!j.attached;draw(false);return;
+ case 'send':{
+ if(!['draft','fix'].includes(status(state.id)))return;
+ let value=j.draft.trim();
+ if(state.id==='b1'){
+ let roots=value.split(/[\s,;]+/).filter(Boolean).map(Number);
+ if(roots.length!==2||!roots.includes(2)||!roots.includes(5)){$('#error').textContent=roots.length===1?'Нужен ещё один корень.':'Проверь сумму и произведение двух корней.';return}
+ }
+ if(state.id==='b2'&&!j.attached){$('#error').textContent='Приложи образец решения.';return}
+ if(!value&&!j.attached){$('#error').textContent='Сначала напиши решение.';return}
+ if(j.attached)value+='\n'+sample;
+ j.attempts.push({value,state:'wait',note:''});break}
+ case 'accept':case 'return':{
+ let id=selected();if(!id)return;let rec=job(id),note=rec.comment.trim();
+ if(a==='return'&&!note){$('#error').textContent='Напиши, что нужно исправить.';return}
+ state.id=id;last(id).state=a==='accept'?'done':'fix';last(id).note=note;rec.comment='';state.teacher=false;state.learner='Саша';state.view='solve';break}
+ case 'reset':popup('Сбросить демо?','<p>Черновики, попытки и комментарии этого демо будут удалены. Оформление сохранится.</p><div class="row">'+btn('close','Отмена','secondary')+btn('clear','Сбросить демо','primary')+'</div>');return;
+ case 'clear':state=initial();break
+ }
+ draw()
+});
+draw();
+</script></body></html>
