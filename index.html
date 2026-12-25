@@ -152,6 +152,20 @@ summary{cursor:pointer;padding:12px 0;color:var(--green);font-weight:600}
 .reward-grid progress{width:100%;height:12px;accent-color:var(--green)}.reward-grid button{border:0;min-height:44px;background:var(--green);color:var(--on);border-radius:12px;margin:0;padding:9px 13px;font-size:15px;justify-content:center;cursor:pointer}
 .reward-grid button:disabled,.disciplines button{background:var(--soft);color:var(--green)}.reward-grid button:disabled{cursor:default}.disciplines{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.disciplines button:disabled{background:var(--green);color:var(--on)}.covers{display:grid;grid-template-columns:1fr 1fr;gap:16px}.covers>div{display:grid;gap:8px;grid-template-rows:auto 1fr auto;font-size:15px;overflow-wrap:anywhere;min-width:0}.covers button{padding:6px}.rules{margin-top:18px}.reward-grid summary,.rules summary{cursor:pointer}.reward-grid details{padding:12px 0;border-bottom:1px solid var(--soft);margin-bottom:10px}.reward-grid summary b{float:right}.reward-grid details svg{margin-top:10px}.reward-grid p{margin:12px 0 18px}.reward-grid pre{white-space:pre-wrap}
 @media(max-width:850px){.reward-grid{grid-template-columns:minmax(0,1fr);gap:14px}.reward-grid section,.rules{padding:16px}.covers{gap:10px}.reward-grid .scenery{height:76px}.passport>.scenery{height:116px}.reward-grid h2{font-size:24px}}
+.reward-grid .identity{margin:-44px 20px -20px;position:relative;width:max-content}
+.reward-grid .animal{display:block;width:86px;height:86px;border:5px solid #fff9eb;border-radius:50%;box-shadow:0 2px 6px #28211622}
+.reward-grid .animal.leaf{border:6px double #36715d;background:#eeedcc}.reward-grid .animal.gold{background:#ffdf80;border:7px double #99611e;outline:2px solid #ffdc72}
+.animals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.reward-grid .animals button{display:grid;justify-items:center;gap:4px;padding:8px 0;background:var(--page);color:var(--green);border:2px solid transparent;border-radius:16px}
+.reward-grid .animals button:disabled{border-color:var(--green);background:var(--soft)}.reward-grid .animals .animal{width:min(54px,12vw);height:auto;border:0}
+.closet h3{margin:18px 0 0}.closet small{display:block;margin-top:8px}.closet .level-1 button[value="frame:gold"]:disabled:not(:only-child){background:var(--soft);color:var(--green)}
+.reward-grid .stamps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}.stamps>div{display:flex;gap:8px;align-items:center;font-size:15px}.stamps small{display:block}.stamps svg{width:44px;height:44px;flex-shrink:0}.locked svg{filter:grayscale(1);opacity:.5}
+.reward-grid.visitor{display:block;max-width:660px;margin:18px auto}.visitor .passport-info{text-align:center}.visitor .identity{margin-inline:auto}
+#ranking details .scenery{margin-bottom:10px}#ranking details a{color:var(--green)}#ranking{scroll-margin:20px}
+@media(max-width:480px){.reward-grid .stamps{grid-template-columns:1fr}.reward-grid .closet button{font-size:14px}.identity .animal{width:72px;height:72px}}
+.pet-pair,.pet-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:12px;margin:12px 0}
+.reward-grid .pet-pair button{display:block;width:100%;padding:8px 4px 14px;background:var(--page);color:var(--green);font-weight:600;border:1px solid var(--soft)}.pet-pair button:hover{outline:2px solid var(--green)}
+.reward-grid .pet-art{width:100%;height:auto;max-width:225px;display:block;margin:auto}.reward-grid .pet-row h2{margin:4px 0}.reward-grid .pet-row p{margin:6px 0 12px}.reward-grid .companion details{margin:6px 0 0;border:none;padding-bottom:0}
+@media(max-width:500px){.pet-row{grid-template-columns:1fr;text-align:center}.reward-grid .pet-row .pet-art{max-width:170px}.pet-pair{gap:6px}.reward-grid .pet-pair button{font-size:14px}}
 </style></head>
 <body><header id="head"></header><div id="storage" role="status"></div><main id="app"></main><footer class="foot" id="foot"></footer><dialog id="modal"></dialog>
 <script>(() => {
@@ -460,22 +474,94 @@ function rewardsPage(p){
  const problem={math:'Вычисли 3 × '+n+' + 2.',info:'Сколько бит в '+n+' байтах?',code:'Что выведет Python?<pre>print(sum(range('+n+')))</pre>'};
  const button=(action,value,label,disabled=false)=>'<button type="submit" name="choice" value="'+action+':'+value+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
  const alias=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
- return '<div class="reward-grid"><div><section class="passport">'+landscape(p.skin)+'<div class="passport-info"><div class="reward-line"><h2>'+alias(p.alias)+'</h2><b>Уровень '+level+'</b></div><div class="reward-line"><span>'+p.xp+' XP</span><small>До уровня '+(level+1)+' · '+(100-p.xp%100)+' XP</small></div><progress aria-label="Прогресс уровня" max="100" value="'+p.xp%100+'"></progress><div class="reward-line"><strong>◉ '+p.coins+' мон.</strong><span>Дней подряд · '+p.streak+'</span></div></div></section>'+
- '<section><small>Каждый день · по Москве</small><h2>Задача дня</h2><div class="disciplines">'+Object.entries(subjects).map(([k,title])=>button('subject',k,title,k===p.subject)).join('')+'</div>'+
+ const animals={cat:'Кот',fox:'Лис',owl:'Сова',hare:'Заяц'};
+ function portrait(animal,frame){
+  const [bg,fur,ears]={
+   cat:['#f9dfae','#e5a152','M18 45L17 14Q18 10 39 27Q50 23 62 27L83 13L82 48'],
+   fox:['#ffdfce','#d97947','M18 47L12 10L43 28H57L88 10L82 47'],
+   owl:['#cce2df','#93735c','M21 45L14 18Q50 37 86 18L79 45'],
+   hare:['#d8e6f4','#fff4da','M31 48C-3 1 32 -17 43 35H57C68 -17 103 1 69 48']
+  }[animal];
+  const face=animal==='owl'?'<g fill="#fff4dd"><circle cx="35" cy="53" r="18"/><circle cx="65" cy="53" r="18"/></g><path fill="#edab50" d="M43 61L50 73L57 61Z"/>':
+   (animal==='fox'?'<path fill="#fff4da" d="M15 54Q40 52 50 68Q60 52 85 54Q77 83 50 83T15 54"/>':'')+
+   '<path d="M46 63H54L50 67ZM50 67Q44 75 40 68M50 67Q56 75 60 68" stroke="#382f2a" stroke-width="2.7" fill="none" stroke-linecap="round"/>';
+  return '<svg class="animal '+frame+'" viewBox="0 0 100 100" role="img" aria-label="'+animals[animal]+'"><circle cx="50" cy="50" r="50" fill="'+bg+'"/><g fill="'+fur+'"><path d="'+ears+'"/><ellipse cx="50" cy="56" rx="36" ry="29"/></g>'+face+
+   (animal==='cat'?'<path stroke="#a8642f" stroke-width="4" stroke-linecap="round" d="M40 30l2 7M50 28v9M60 30l-2 7M8 57l15 4M8 69l15-3M92 57l-15 4M92 69l-15-3"/>':'')+
+   [34,66].map(x=>'<circle cx="'+x+'" cy="54" r="'+(animal==='owl'?9:5)+'" fill="#382f2a"/><circle cx="'+(x+1)+'" cy="52" r="1.7" fill="white"/>').join('')+'</svg>'
+ }
+ const stamps={
+  sun:['Рассвет','Решить задачу дня','#fae6ab','M24 5v5M24 38v5M5 24h5M38 24h5M11 11l4 4M33 33l4 4M11 37l4-4M33 15l4-4M33 24a9 9 0 1 1-18 0a9 9 0 1 1 18 0'],
+  book:['Первая глава','Сдать одну задачу из домашней работы','#cbe2ce','M24 15Q17 10 8 12V34Q17 32 24 37Q31 32 40 34V12Q31 10 24 15V37'],
+  star:['Новая высота','Набрать 100 XP','#f2d1bd','M24 6L29 18L42 19L32 27L35 40L24 33L13 40L16 27L6 19L19 18Z'],
+  pen:['Твёрдая рука','Сдать пять задач из домашних работ','#d3def3','M10 38L13 28L33 8L40 15L20 35ZM13 28L20 35M28 13L35 20']
+ };
+ function collectionCard(){
+  return '<section class="collection"><h2>Достижения</h2><div class="stamps">'+Object.entries(stamps).map(([k,[title,desc,color,path]])=>{
+   const got=p.badges.includes(k);
+   if(p.guest&&!got)return '';
+   return '<div class="'+(got?'won':'locked')+'"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="'+color+'"/><path d="'+path+'" stroke="#384435" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><div><b>'+title+'</b><small>'+(got?'Получено':desc)+'</small></div></div>'
+  }).join('')+'</div>'+(p.guest&&!p.badges.length?'<p>Первые значки ещё впереди.</p>':'')+'</section>'
+ }
+ function petArt(kind,stage,sleepy,fed){
+  const dog=kind==='dog',fur=dog?'#ba7853':'#efa959',cream='#ffefd2',ink='#442f29';
+  const ears=dog?
+   '<path fill="#845239" d="M66 39Q39 27 33 67C31 96 53 94 60 71L68 42M121 37Q153 30 157 67C159 96 138 94 130 71Z"/>':
+   '<path fill="'+fur+'" d="M56 59L51 14Q50 6 80 32H110Q141 5 139 16L134 59"/><path fill="#dc8063" d="M59 44L57 23L72 35M131 44L133 23L118 35"/>';
+  const markings=dog?'<path fill="#fff1d6" d="M86 29Q95 27 104 29Q97 48 110 63L80 63Q93 48 86 29"/>':
+   '<path fill="none" stroke="#be7137" stroke-width="5" stroke-linecap="round" d="M83 31l3 8M95 30v11M107 31l-3 8M55 61l7 3M135 61l-7 3"/>';
+  const eye=x=>sleepy||fed?
+   '<path d="M'+(x-6)+' 58q6 '+(sleepy?9:-9)+' 12 0" fill="none" stroke="'+ink+'" stroke-width="3.5" stroke-linecap="round"/>':
+   '<ellipse cx="'+x+'" cy="56" rx="5.3" ry="6.8" fill="'+ink+'"/><circle cx="'+(x+1.6)+'" cy="54" r="1.8" fill="white"/>';
+  const head='<g transform="rotate('+(sleepy?12:fed?-6:0)+' 95 76)">'+ears+'<rect x="53" y="28" width="84" height="60" rx="32" fill="'+fur+'"/>'+markings+
+    '<ellipse cx="95" cy="72" rx="22" ry="15" fill="'+cream+'"/>'+eye(74)+eye(116)+
+    '<path fill="'+ink+'" d="M89 65Q95 62 101 65Q101 69 95 71Q89 69 89 65"/><path d="M95 69Q91 77 86 72M95 69Q99 77 104 72" fill="none" stroke="'+ink+'" stroke-width="2.3" stroke-linecap="round"/>'+
+    (dog?'<path d="M91 74Q95 71 99 74V78Q95 84 91 78Z" fill="#ec8b7b"/>':'<path d="M45 68l20 2M47 78l18-4M145 68l-20 2M143 78l-18-4" stroke="#795034" stroke-width="1.6" stroke-linecap="round"/>')+'</g>';
+  return '<svg class="pet-art" role="img" aria-label="'+(dog?'Пёс':'Кот')+(sleepy?' дремлет':fed?' радуется':' ждёт угощение')+'" viewBox="0 0 220 166">'+
+   '<ellipse cx="110" cy="145" rx="102" ry="15" fill="#ceb79a" opacity=".35"/><rect x="12" y="121" width="196" height="29" rx="14" fill="#9ab69e"/><path d="M26 137H194" stroke="#eaf1dc" stroke-dasharray="5 6" stroke-linecap="round" stroke-width="2"/>'+
+   '<g transform="translate(110 136) scale('+(0.76+stage*.08)+') translate(-95 -136)">'+
+   '<path d="'+(dog?'M118 122Q163 128 165 89':'M119 123Q176 131 166 81Q161 64 154 78')+'" fill="none" stroke="'+fur+'" stroke-width="16" stroke-linecap="round"/>'+
+   '<path d="M59 127Q55 80 95 72Q135 80 131 127Z" fill="'+fur+'"/><ellipse cx="95" cy="105" rx="19" ry="25" fill="'+cream+'"/>'+
+   '<rect x="65" y="78" width="60" height="15" rx="7" fill="'+['#679184','#548c9b','#b65d48','#455e74'][stage]+'"/>'+
+   (stage>0?'<circle cx="95" cy="94" r="7" fill="#f3c14f" stroke="#bd8236" stroke-width="2"/>':'')+
+   '<g fill="'+cream+'"><rect x="58" y="119" width="32" height="16" rx="8"/><rect x="100" y="119" width="32" height="16" rx="8"/></g>'+head+'</g>'+
+   (sleepy?'<path d="M147 38h9l-9 10h9M164 14h13l-13 15h13" stroke="#69869b" stroke-width="3" fill="none"/>':fed?'<path fill="#cb674f" d="M168 31C155 17 145 38 168 48C191 38 181 17 168 31"/>':'')+'</svg>'
+ }
+ function petCard(){
+  const meals=p.meals||0, thresholds=[0,3,7,14],stage=thresholds.filter(n=>meals>=n).length-1;
+  const fed=p.lastMeal===p.day,sleepy=!!p.lastMeal&&Date.parse(p.day)-Date.parse(p.lastMeal)>=172800000;
+  if(!p.pet)return '<section class="companion"><h2>Выбери питомца</h2><small>Заходи кормить его раз в день. Питомца можно сменить в любой момент.</small><div class="pet-pair">'+['cat','dog'].map(k=>button('pet',k,petArt(k,0,false,false)+(k==='cat'?'Взять кота':'Взять собаку'))).join('')+'</div></section>';
+  const dog=p.pet==='dog';
+  return '<section class="companion"><div class="pet-row">'+petArt(p.pet,stage,sleepy,fed)+'<div><small>Мой питомец · '+(dog?'собака':'кот')+'</small><h2>'+['Малыш','Непоседа','Исследователь','Верный друг'][stage]+'</h2><p aria-live="polite">'+(fed?'Сыт и доволен! До завтра.':sleepy?'Дремлет. Угощение вернёт бодрость.':'Уже ждёт угощение.')+'</p>'+button('feed',p.day,fed?'Сегодня уже поел':'Покормить',fed)+'</div></div>'+
+   '<progress aria-label="Рост питомца" max="'+(thresholds[stage+1]||14)+'" value="'+Math.min(14,meals)+'"></progress><small>Кормлений · '+meals+(stage<3?' из '+thresholds[stage+1]+' до следующей стадии':' · Питомец вырос')+'</small>'+
+   '<details><summary>Уход и смена питомца</summary><p>Кормить можно бесплатно один раз в день по Москве. После пропущенного дня питомец задремлет. Рост сохранится, даже если ты сменишь питомца.</p>'+button('pet',dog?'cat':'dog',dog?'Выбрать кота':'Выбрать собаку')+'</details></section>'
+ }
+ const identity=landscape(p.skin)+'<div class="identity">'+portrait(p.avatar,p.frame)+'</div>';
+ if(p.guest)return '<div class="reward-grid visitor"><div><section class="passport">'+identity+'<div class="passport-info"><h2>'+alias(p.alias)+'</h2><b>Уровень '+level+' · '+p.xp+' XP</b></div></section>'+collectionCard()+'</div></div>';
+ function closet(){
+  return '<section class="closet"><h2>Аватар</h2><div class="animals">'+Object.entries(animals).map(([k,title])=>button('avatar',k,portrait(k,'plain')+title,k===p.avatar)).join('')+'</div><h3>Рамка</h3><div class="disciplines level-'+level+'">'+
+  [['plain','Молочная'],['leaf','Хвойная'],['gold','Золотая']].map(([k,title])=>button('frame',k,title,k===p.frame||k==='gold'&&level<2)).join('')+'</div>'+(level<2?'<small>Золотая рамка откроется на втором уровне.</small>':'')+'</section>'
+ }
+ function memberLink(u){
+  if(!u.member)return '';
+  return p.demo?'<button type="button" data-act="member:'+u.member+'">Открыть профиль</button>':'<a href="/profile/'+u.member+'/">Открыть профиль →</a>'
+ }
+ return '<div class="reward-grid"><div><section class="passport">'+identity+'<div class="passport-info"><div class="reward-line"><h2>'+alias(p.alias)+'</h2><b>Уровень '+level+'</b></div><div class="reward-line"><span>'+p.xp+' XP</span><small>До уровня '+(level+1)+' · '+(100-p.xp%100)+' XP</small></div><progress aria-label="Прогресс уровня" max="100" value="'+p.xp%100+'"></progress><div class="reward-line"><strong>◉ '+p.coins+' мон.</strong><span>Дней подряд · '+p.streak+'</span></div></div></section>'+
+ petCard()+'<section><small>Каждый день · по Москве</small><h2>Задача дня</h2><div class="disciplines">'+Object.entries(subjects).map(([k,title])=>button('subject',k,title,k===p.subject)).join('')+'</div>'+
  (p.solved?'<p>Сегодня задача решена. Новая появится завтра!</p>':'<p>'+problem[p.subject]+'</p><div class="reward-line"><input name="answer" aria-label="Ответ" placeholder="Ответ" maxlength="10" inputmode="numeric">'+button('daily','solve','Проверить')+'</div><small>+30 XP и 12 монет за решение</small>')+
- '<input type="hidden" name="ticket" value="'+p.day+':'+p.subject+':'+n+'"></section></div>'+
- '<div><section><h2>Оформление</h2><p>Покупка меняет обложку. Опыт остаётся с тобой.</p><div class="covers">'+Object.entries(skins).map(([k,[title,price]])=>{
+ '<input type="hidden" name="ticket" value="'+p.day+':'+p.subject+':'+n+'"></section>'+collectionCard()+'</div>'+
+ '<div>'+closet()+'<section><h2>Оформление</h2><p>Покупка меняет обложку. Опыт остаётся с тобой.</p><div class="covers">'+Object.entries(skins).map(([k,[title,price]])=>{
   const cost=p.owned.includes(k)?0:price;
   return '<div>'+landscape(k)+'<b>'+title+'</b>'+button('skin',k,p.skin===k?'Выбрано':cost?(cost>p.coins?'Цена · ':'Купить · ')+cost+' мон.':'Применить',p.skin===k||cost>p.coins)+'</div>'
- }).join('')+'</div></section><section><h2>Рейтинг школы</h2><small>Виден участникам школы. В списке только псевдоним, обложка и опыт.</small>'+
- p.board.map((u,i)=>'<details><summary>'+(i+1)+'. '+alias(u.alias)+(u.me?' · ты':'')+' <b>'+u.xp+' XP</b></summary>'+landscape(u.skin)+'</details>').join('')+
- (p.board.length?'':'<p>Пока никто не участвует.</p>')+button('visible',p.visible?'no':'yes',p.visible?'Скрыть меня':'Участвовать')+'</section></div></div>'+
+ }).join('')+'</div></section><section id="ranking"><h2>Рейтинг школы</h2><small>В школе видны псевдоним, обложка и опыт. Нажми на имя, чтобы посмотреть подробнее.</small>'+
+ p.board.map((u,i)=>'<details><summary>'+(i+1)+'. '+alias(u.alias)+(u.me?' · ты':'')+' <b>'+u.xp+' XP</b></summary>'+landscape(u.skin)+memberLink(u)+'</details>').join('')+
+ (p.board.length?'':'<p>Пока никто не участвует.</p>')+button('visible',p.visible?'no':'yes',p.visible?'Скрыть меня':'Участвовать')+(p.visible?'<p>Открытый профиль также показывает аватар, рамку и полученные значки ученикам школы.</p>'+button('share',p.shared?'no':'yes',p.shared?'Закрыть профиль':'Открыть мой профиль'):'')+'</section></div></div>'+
  '<details class="rules"><summary>Как получать награды?</summary><p>Первый визит за день · 5 XP и 2 монеты. Принятая задача домашней работы · 20 XP и 8 монет. Задача дня · 30 XP и 12 монет один раз за день для всех предметов вместе.</p><p>Каждые 100 XP открывают новый уровень. Пропуск дня сбрасывает только серию посещений.</p></details>'
 }
 
 function demoProgress(){
  const all=state.rewards??={};
  const p=all[state.learner]??={alias:state.learner,xp:0,coins:0,streak:0,skin:'grove',owned:[],visible:false,subject:'math',paid:[]};
+ p.avatar??='cat';p.frame??='plain';p.collected??=!!p.solved;
  const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow'}).format(new Date());
  if(!p.day||day>p.day){
   p.streak=Date.parse(day)-Date.parse(p.day)===86400000?p.streak+1:1;
@@ -489,10 +575,19 @@ function demoAward(id,learner){
 }
 function progressPanel(){
  const p=demoProgress();
- const board=[{alias:'Сова',skin:'night',xp:125},{alias:'Лис',skin:'dusk',xp:75},{alias:'Ёж',skin:'sky',xp:25}];
- if(p.visible)board.push({alias:p.alias,skin:p.skin,xp:p.xp,me:true});
+ const board=[
+  {alias:'Сова',skin:'night',xp:125,member:1,avatar:'owl',frame:'gold',badges:['sun','book','star']},
+  {alias:'Лис',skin:'dusk',xp:75,member:2,avatar:'fox',frame:'leaf',badges:['book','sun']},
+  {alias:'Заяц',skin:'sky',xp:25,member:3,avatar:'hare',frame:'plain',badges:['book']}];
+ const badges=[p.collected&&'sun',p.paid.length&&'book',p.xp>=100&&'star',p.paid.length>=5&&'pen'].filter(Boolean);
+ if(p.visible)board.push({alias:p.alias,skin:p.skin,xp:p.xp,me:true,member:p.shared?4:null,avatar:p.avatar,frame:p.frame,badges});
+ if(state.view==='member'){
+  const u=board.find(x=>x.member===state.member);
+  if(u)return btn('ranking','← К рейтингу','secondary')+topLine('Демо · вымышленный участник','Профиль ученика')+rewardsPage({...u,guest:true,demo:true})
+ }
+ p.badges=badges;
  board.sort((a,b)=>b.xp-a.xp);
- return topLine('Демо · вымышленные участники','Мой профиль')+'<form id="reward-form"><div role="status" id="reward-msg"></div>'+rewardsPage({...p,board})+'</form>'
+ return topLine('Демо · вымышленные участники','Мой профиль')+'<form id="reward-form"><div role="status" id="reward-msg"></div>'+rewardsPage({...p,board,demo:true})+'</form>'
 }
 function progressTeaser(){
  const p=demoProgress();
@@ -506,13 +601,20 @@ document.addEventListener('submit',e=>{
  e.preventDefault();
  const [action,value]=(e.submitter?.value||'').split(':'),p=demoProgress();
  let msg='Изменения сохранены.';
+ if(action==='pet'&&['cat','dog'].includes(value))p.pet=value;
+ if(action==='feed'&&p.pet&&value===p.day&&(!p.lastMeal||p.lastMeal<p.day)){
+  p.lastMeal=p.day;p.meals=(p.meals||0)+1;msg='Питомец поел и подрос!'
+ }
  if(action==='subject')p.subject=value;
- if(action==='visible')p.visible=value==='yes';
+ if(action==='visible'){p.visible=value==='yes';if(!p.visible)p.shared=false}
+ if(action==='share'&&p.visible)p.shared=value==='yes';
+ if(action==='avatar')p.avatar=value;
+ if(action==='frame'&&(value!=='gold'||p.xp>=100))p.frame=value;
  if(action==='daily'){
   const n=p.number,correct={math:n*3+2,code:n*(n-1)/2,info:n*8}[p.subject];
   if(e.target.elements.ticket.value!==p.day+':'+p.subject+':'+n)msg='Задача обновилась.';
   else if(!p.solved&&e.target.elements.answer.value.trim()===String(correct)){
-   p.solved=true;p.xp+=30;p.coins+=12;msg='Верно! +30 XP и 12 монет.'
+   p.solved=true;p.collected=true;p.xp+=30;p.coins+=12;msg='Верно! +30 XP и 12 монет.'
   }else msg='Пока не получилось. Попробуй ещё раз.'
  }
  if(action==='skin'){
@@ -546,8 +648,8 @@ function draw(scroll=true){
  if(!state.teacher&&state.view!=="landing")demoProgress();
  seed();document.documentElement.dataset.theme=theme;head();
  const page=state.view==='landing';
- app.innerHTML=(page||state.view==='home'&&!state.teacher?lights():'')+(page?landing():state.teacher?queue():state.view==='calendar'?calendar():state.view==='home'?home():state.view==='all'?topLine('8 класс','Мои задания')+'<section class="plan" style="margin-top:32px">'+(available().map(taskRow).join('')||'Назначенных работ нет.')+'</section>':state.view==='profile'?progressPanel():state.view==='practice'?practice():solve());
- document.title=(page?'Главная':state.teacher?'Проверка':({profile:'Мой профиль',practice:'Практикум',home:'Сегодня',all:'Мои задания',calendar:'Календарь'})[state.view]||subjects[state.id[0]])+' — '+brand;
+ app.innerHTML=(page||state.view==='home'&&!state.teacher?lights():'')+(page?landing():state.teacher?queue():state.view==='calendar'?calendar():state.view==='home'?home():state.view==='all'?topLine('8 класс','Мои задания')+'<section class="plan" style="margin-top:32px">'+(available().map(taskRow).join('')||'Назначенных работ нет.')+'</section>':['member','profile'].includes(state.view)?progressPanel():state.view==='practice'?practice():solve());
+ document.title=(page?'Главная':state.teacher?'Проверка':({member:'Профиль ученика',profile:'Мой профиль',practice:'Практикум',home:'Сегодня',all:'Мои задания',calendar:'Календарь'})[state.view]||subjects[state.id[0]])+' — '+brand;
  if($('#source'))wirePractice();
  save();if(scroll)window.scrollTo(0,0)
 }
@@ -564,6 +666,8 @@ document.addEventListener('click',e=>{
  const j=job(state.id);
  switch(a){
  case 'close':return;
+ case 'member':state.view='member';state.member=Number(v);break;
+ case 'ranking':state.view='profile';draw(false);$('#ranking').scrollIntoView();return;
  case 'profile':state.view='profile';break;
  case 'practice':state.view='practice';break;
  case 'role':role();return;
