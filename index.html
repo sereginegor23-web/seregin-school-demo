@@ -139,6 +139,11 @@ summary{cursor:pointer;padding:12px 0;color:var(--green);font-weight:600}
 
 .logos{display:flex;gap:12px}.logos button{flex:1;flex-direction:column;border-radius:12px;padding:18px 6px;min-width:0}.logos svg{width:90%;max-width:145px}
 @media(min-width:721px) and (max-width:980px){.courses button{padding:10px;font-size:14px;min-height:64px;gap:4px}}
+.lab>*{min-width:0}.lab .steps{margin:0}.lab .steps button{width:auto;padding:0 16px}.lab .between,.lab .row{flex-wrap:wrap;gap:8px}.lab .row{margin:16px 0 24px}.lab button:disabled{opacity:.55;cursor:not-allowed}.lab summary{cursor:pointer;color:var(--green)}.lab details{margin:12px 0}.editor{position:relative;height:300px;background:var(--page);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:18px 0}.editor:focus-within{outline:2px solid var(--green)}
+.editor #source,.editor #paint,.editor #lines{position:absolute;inset:0 0 0 42px;font:16px/24px monospace;font-variant-ligatures:none;white-space:pre;overflow:auto;overflow-wrap:normal;word-break:normal;tab-size:4;padding:14px 8px;margin:0;border:0;border-radius:0;background:transparent;resize:none;outline:none;width:calc(100% - 42px);height:100%;scrollbar-width:none}
+.editor #lines{left:0;width:42px;text-align:right;color:var(--muted);border-right:1px solid var(--line);overflow:hidden}.editor #source{color:transparent;caret-color:var(--text)}.editor #paint{color:var(--text);pointer-events:none}.editor #source::selection{background:#729ac74f}.editor .keyword{color:var(--green);font-weight:bold}.editor b,.editor .literal{color:var(--rust)}.editor .comment{color:var(--muted);font-style:italic}
+.lab #stdin,.lab #console{display:block;width:100%;border:1px solid var(--line);background:var(--page);border-radius:12px;padding:12px;margin:6px 0;font:15px/1.5 monospace;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;max-height:230px;overflow:auto}
+@media(max-width:760px){.workspace.lab{display:flex;flex-direction:column}.lab aside{order:-1}.lab>*{width:100%}.lab .panel{padding:14px}.lab .steps button{padding:0 10px}.editor{height:248px}}
 </style></head>
 <body><header id="head"></header><div id="storage" role="status"></div><main id="app"></main><footer class="foot" id="foot"></footer><dialog id="modal"></dialog>
 <script>(() => {
@@ -340,7 +345,7 @@ function solve(){
  const id=state.id,g=id[0],j=job(id),prev=last(id),edit=['draft','fix'].includes(status(id)),ids=groups[g];
  const steps=ids.map(other=>btn('go:'+other,other.slice(1),other===id?'primary':status(other)==='done'?'checked':'')).join('');
  let note=prev?.note?'<div class="strip"><b>'+(prev.auto?'Автопроверка':'Комментарий преподавателя')+'</b><p>'+esc(prev.note)+'</p></div>':'';
- let panel='<section class="panel"><div class="between"><small>Задача '+id[1]+' из '+ids.length+'</small><span class="status">'+labels[status(id)]+'</span></div>'+question(id)+note;
+ let panel='<section class="panel"><div class="between"><small>Задача '+id[1]+' из '+ids.length+'</small><span class="status">'+labels[status(id)]+'</span></div>'+(g==='p'?btn('practice',icon('code')+'Написать свою программу','secondary'):'')+question(id)+note;
  if(edit){
  panel+=answer(id,j)+(id==='b2'?btn('attach',j.attached?'Убрать образец решения':'Приложить образец решения','status')+(j.attached?'<p class="strip">'+sample+'</p>':''):'')+'<p class="error" id="error" role="alert"></p><div class="between"><span id="saved" class="sub">'+((j.draft||j.photo)?'Черновик сохранён':'Ответ сохранится автоматически')+'</span>'+btn('send',id!=='b2'?'Проверить ответ':prev?'Сдать повторно':'Сдать на проверку','primary')+'</div>'
  }else{
@@ -358,6 +363,77 @@ function queue(){
  if(state.lab&&!state.assigned)return title+'<div class="panel" style="margin-top:24px"><h3>Квадратные уравнения</h3><p>Две задачи · 8 класс · Получатель — Саша</p>'+btn('assign','Назначить Саше','primary')+'</div>';
  let card=id?'<section class="panel"><small>Саша · 8 класс · Задача '+id[1]+'</small>'+question(id)+'<h3>Попытка № '+j.attempts.length+'</h3><p class="strip">'+esc(last(id).value)+'</p>'+photo(last(id).photo)+'<details><summary>Эталонный ответ</summary>'+esc(tasks[id][2])+'</details><label class="field" for="comment">Комментарий для Саши</label><textarea maxlength="3000" rows="3" id="comment" placeholder="Что получилось и что стоит уточнить?">'+esc(j.comment)+'</textarea><p id="error" class="error" role="alert"></p><div class="row">'+btn('return','Вернуть на доработку','secondary')+btn('accept','Принять','primary')+'</div></section>':'<section class="panel"><h3>Все работы проверены</h3><p>Новых решений в очереди нет.</p>'+btn('student','В кабинет Саши','primary')+'</section>';
  return title+'<div class="workspace">'+card+'<aside><section class="panel"><h3>В очереди · '+waiting.length+'</h3>'+waiting.map(i=>btn('review:'+i,subjects[i[0]]+' · № '+i[1],'task')).join('')+btn('student','В кабинет Саши','status')+'</section>'+(id?historyBlock(id):'')+'</aside></div>'
+}
+
+const starters={
+ python:'n = int(input())\ntotal = 0\n# Добавь цикл здесь\nprint(total)',
+ cpp:'#include <iostream>\n\nint main() {\n    int n, total = 0;\n    std::cin >> n;\n    // Добавь цикл здесь\n    std::cout << total;\n}'
+};
+const canRun = location.origin==='http://127.0.0.1:8765';
+function practice(){
+ const d=state.practice??={lang:'python',input:'5',...starters};
+ return topLine('Программирование · Практикум','Сумма от 1 до N')+
+ '<div class="workspace lab"><section class="panel"><div class="between"><div class="steps">'+
+ Object.keys(starters).map(k=>'<button data-lang="'+k+'" aria-pressed="'+(k===d.lang)+'" class="'+(k===d.lang?'primary':'secondary')+'">'+(k==='cpp'?'C++':'Python')+'</button>').join('')+
+ '</div><span class="sub" id="autosave">Черновик</span></div>'+
+ '<div class="editor"><div id="lines" aria-hidden="true"></div><pre id="paint" aria-hidden="true"></pre><textarea aria-label="Код программы. Tab для отступа, Escape для выхода." id="source" wrap="off" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16000"></textarea></div>'+
+ '<label for="stdin">Входные данные</label><input id="stdin" maxlength="64" inputmode="numeric">'+
+ '<div class="row"><button id="run" class="primary">▷ Запустить</button><button id="verify" class="secondary">Проверить</button><button id="download" class="plain">Скачать код</button></div>'+
+ '<h3>Консоль</h3><pre role="status" id="console"></pre></section>'+
+ '<aside><section class="panel"><h3>Условие</h3><p>Прочитай целое число N от 1 до 1000. Выведи сумму всех целых чисел от 1 до N включительно.</p><div class="strip">Ввод · 5<br>Вывод · 15</div><p class="sub">1 + 2 + 3 + 4 + 5 = 15</p>'+
+ '<details><summary>Подсказки</summary><p>Начни с суммы 0.</p><details><summary>Как задать цикл?</summary><p>'+ (d.lang==='cpp'?'Используй for (int i = 1; i &lt;= n; ++i).':'Используй for i in range(1, n + 1):')+'</p><details><summary>Что внутри?</summary><p>На каждом шаге прибавляй i к total. Печатай результат после цикла.</p></details></details></details></section>'+
+ btn('go:'+state.id,icon('back')+'К заданиям','secondary')+'</aside></div>'
+}
+function colour(line,lang){
+ const re= /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\/.*|#.*|\b(?:int|main|return|for|in|range|print|input|if|else|while|std|cin|cout|def|float|double|long|include|break|continue|class|auto|void)\b|\b\d+\b/g;
+ let out='',i=0;
+ for(const m of line.matchAll(re)){
+  let t=m[0];
+  if(lang==='python'&&t.startsWith('//'))break;
+  let kind=t.startsWith('#')||t.startsWith('//')?'comment':/^["'0-9]/.test(t)?'literal':'keyword';
+  out+=esc(line.slice(i,m.index))+'<span class="'+kind+'">'+esc(t)+'</span>';i=m.index+t.length
+ }
+ return out+esc(line.slice(i))
+}
+function wirePractice(){
+ const d=state.practice,s=$('#source'),input=$('#stdin'),out=$('#console'),paint=$('#paint'),nums=$('#lines'),run=$('#run'),verify=$('#verify');
+ s.value=d[d.lang];input.value=d.input;
+ const idle=canRun?'Готово к запуску.':'В демо можно редактировать и скачать код. Запуск и проверка доступны в локальной версии с сервисом исполнения.';
+ out.textContent=idle;run.disabled=verify.disabled=!canRun;
+ function sync(){paint.scrollTop=nums.scrollTop=s.scrollTop;paint.scrollLeft=s.scrollLeft}
+ function render(error){
+  const rows=s.value.split('\n');
+  nums.innerHTML=rows.map((_,i)=>i+1===error?'<b>'+(i+1)+'</b>':i+1).join('\n');
+  paint.innerHTML=rows.map(l=>colour(l,d.lang)).join('\n')+'\n ';sync()
+ }
+ render();s.onscroll=sync;
+ s.oninput=input.oninput=()=>{
+  d[d.lang]=s.value;d.input=input.value;render();out.textContent=idle;
+  $('#autosave').textContent=save()?'Сохранено':'До закрытия страницы'
+ };
+ s.onkeydown=e=>{
+  if(e.key==='Escape'){input.focus();return}
+  if(e.key==='Tab'&&!e.shiftKey&&!e.ctrlKey&&!e.altKey&&!e.metaKey){
+   e.preventDefault();s.setRangeText('    ',s.selectionStart,s.selectionEnd,'end');s.oninput()
+  }
+ };
+ for(const el of app.querySelectorAll('[data-lang]'))el.onclick=()=>{d.lang=el.dataset.lang;draw(false)};
+ $('#download').onclick=()=>{
+  const link=document.createElement('a');link.download=d.lang==='cpp'?'main.cpp':'main.py';
+  link.href=URL.createObjectURL(new Blob([s.value],{type:'text/plain'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+ };
+ async function execute(check){
+  const payload={lang:d.lang,source:s.value,input:input.value,check};
+  run.disabled=verify.disabled=s.readOnly=input.readOnly=true;
+  out.textContent=check?'Проверяем на пяти примерах…':'Запускаем…';render();
+  try{
+   const response=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(68000)});
+   const result=await response.json();out.textContent=result.message;
+   if(result.line){render(result.line);s.scrollTop=Math.max(0,(result.line-3)*24);sync()}
+  }catch{out.textContent='Сервис запуска недоступен. Черновик остался в редакторе.'}
+  finally{run.disabled=verify.disabled=s.readOnly=input.readOnly=false}
+ }
+ run.onclick=()=>execute(false);verify.onclick=()=>execute(true)
 }
 
 function closeThemes(){
@@ -382,8 +458,9 @@ function draw(scroll=true){
  closeThemes();
  seed();document.documentElement.dataset.theme=theme;head();
  const page=state.view==='landing';
- app.innerHTML=(page||state.view==='home'&&!state.teacher?lights():'')+(page?landing():state.teacher?queue():state.view==='calendar'?calendar():state.view==='home'?home():state.view==='all'?topLine('8 класс','Мои задания')+'<section class="plan" style="margin-top:32px">'+(available().map(taskRow).join('')||'Назначенных работ нет.')+'</section>':solve());
- document.title=(page?'Главная':state.teacher?'Проверка':({home:'Сегодня',all:'Мои задания',calendar:'Календарь'})[state.view]||subjects[state.id[0]])+' — '+brand;
+ app.innerHTML=(page||state.view==='home'&&!state.teacher?lights():'')+(page?landing():state.teacher?queue():state.view==='calendar'?calendar():state.view==='home'?home():state.view==='all'?topLine('8 класс','Мои задания')+'<section class="plan" style="margin-top:32px">'+(available().map(taskRow).join('')||'Назначенных работ нет.')+'</section>':state.view==='practice'?practice():solve());
+ document.title=(page?'Главная':state.teacher?'Проверка':({practice:'Практикум',home:'Сегодня',all:'Мои задания',calendar:'Календарь'})[state.view]||subjects[state.id[0]])+' — '+brand;
+ if($('#source'))wirePractice();
  save();if(scroll)window.scrollTo(0,0)
 }
 function popup(title,body){modal.innerHTML='<div class="between"><h3>'+title+'</h3><button data-act="close" aria-label="Закрыть" class="plain">'+icon('close')+'</button></div>'+body;if(!modal.open)modal.showModal()}
@@ -399,6 +476,7 @@ document.addEventListener('click',e=>{
  const j=job(state.id);
  switch(a){
  case 'close':return;
+ case 'practice':state.view='practice';break;
  case 'role':role();return;
  case 'lesson':popup('Математика','<p>'+dates[state.day]+', '+(14+state.day)+' сентября · 17:00 мск</p><p>Подготовь тетрадь и запиши вопросы по домашней работе.</p>');return;
  case 'landing':state.view='landing';break;
