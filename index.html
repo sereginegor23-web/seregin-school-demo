@@ -144,6 +144,14 @@ summary{cursor:pointer;padding:12px 0;color:var(--green);font-weight:600}
 .editor #lines{left:0;width:42px;text-align:right;color:var(--muted);border-right:1px solid var(--line);overflow:hidden}.editor #source{color:transparent;caret-color:var(--text)}.editor #paint{color:var(--text);pointer-events:none}.editor #source::selection{background:#729ac74f}.editor .keyword{color:var(--green);font-weight:bold}.editor b,.editor .literal{color:var(--rust)}.editor .comment{color:var(--muted);font-style:italic}
 .lab #stdin,.lab #console{display:block;width:100%;border:1px solid var(--line);background:var(--page);border-radius:12px;padding:12px;margin:6px 0;font:15px/1.5 monospace;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;max-height:230px;overflow:auto}
 @media(max-width:760px){.workspace.lab{display:flex;flex-direction:column}.lab aside{order:-1}.lab>*{width:100%}.lab .panel{padding:14px}.lab .steps button{padding:0 10px}.editor{height:248px}}
+.reward-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px;align-items:start;color:var(--ink,var(--text))}
+.reward-grid *{box-sizing:border-box}.reward-grid>div{min-width:0;display:grid;gap:18px}
+.reward-grid section,.rules{padding:22px;border-radius:20px;background:var(--paper);margin:0;min-width:0}
+.reward-grid h2{font:normal 28px Georgia;margin:0 0 12px;color:inherit}.reward-grid small{font:14px/1.45 system-ui;color:var(--green);letter-spacing:normal;text-transform:none}
+.reward-grid .passport{padding:0;overflow:hidden}.reward-grid .scenery{width:100%;height:90px;display:block;border-radius:10px}.passport>.scenery{height:138px;border-radius:0}.passport-info{padding:20px}.reward-line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0}.reward-line h2{margin:0}.reward-line input{width:96px;flex:1;min-width:85px;background:var(--page);border:1px solid var(--green);border-radius:12px;padding:10px;color:inherit}
+.reward-grid progress{width:100%;height:12px;accent-color:var(--green)}.reward-grid button{border:0;min-height:44px;background:var(--green);color:var(--on);border-radius:12px;margin:0;padding:9px 13px;font-size:15px;justify-content:center;cursor:pointer}
+.reward-grid button:disabled,.disciplines button{background:var(--soft);color:var(--green)}.reward-grid button:disabled{cursor:default}.disciplines{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.disciplines button:disabled{background:var(--green);color:var(--on)}.covers{display:grid;grid-template-columns:1fr 1fr;gap:16px}.covers>div{display:grid;gap:8px;grid-template-rows:auto 1fr auto;font-size:15px;overflow-wrap:anywhere;min-width:0}.covers button{padding:6px}.rules{margin-top:18px}.reward-grid summary,.rules summary{cursor:pointer}.reward-grid details{padding:12px 0;border-bottom:1px solid var(--soft);margin-bottom:10px}.reward-grid summary b{float:right}.reward-grid details svg{margin-top:10px}.reward-grid p{margin:12px 0 18px}.reward-grid pre{white-space:pre-wrap}
+@media(max-width:850px){.reward-grid{grid-template-columns:minmax(0,1fr);gap:14px}.reward-grid section,.rules{padding:16px}.covers{gap:10px}.reward-grid .scenery{height:76px}.passport>.scenery{height:116px}.reward-grid h2{font-size:24px}}
 </style></head>
 <body><header id="head"></header><div id="storage" role="status"></div><main id="app"></main><footer class="foot" id="foot"></footer><dialog id="modal"></dialog>
 <script>(() => {
@@ -316,7 +324,7 @@ function head(){
  $('#head').innerHTML='<div class="bar">'+btn('landing',(state.reverse?reverseLogo:logo)+brand,'brand')+'<div class="end">'+themeControl()+btn('enter',state.joined?'Кабинет':'Войти','primary')+'</div></div>';
  $('#foot').innerHTML='<span>Демо · Вход без аккаунта. Данные хранятся в этом браузере.</span>'+btn('logos','Сравнить логотипы');return
  }
- $('#head').innerHTML='<div class="bar">'+btn('landing',(state.reverse?reverseLogo:logo)+brand,'brand')+'<nav aria-label="Разделы">'+(teacher?btn('queue',icon('book')+'Проверка','current'):['Сегодня','Мои задания','Календарь'].map((name,i)=>btn(['home','all','calendar'][i],icon(['home','book','date'][i])+name,(['home','all','calendar'][i]===(state.view==='solve'?'all':state.view))?'current':'')).join(''))+'</nav><div class="end">'+btn('role','Демо · '+(teacher?'Учитель':state.learner)+icon('down'),'demo')+btn('role',teacher?'ЕС':state.learner==='Лера'?'ЛА':'СА','profile')+'</div></div>';
+ $('#head').innerHTML='<div class="bar">'+btn('landing',(state.reverse?reverseLogo:logo)+brand,'brand')+'<nav aria-label="Разделы">'+(teacher?btn('queue',icon('book')+'Проверка','current'):['Сегодня','Мои задания','Календарь'].map((name,i)=>btn(['home','all','calendar'][i],icon(['home','book','date'][i])+name,(['home','all','calendar'][i]===(state.view==='solve'?'all':state.view))?'current':'')).join(''))+'</nav><div class="end">'+btn('role','Демо · '+(teacher?'Учитель':state.learner)+icon('down'),'demo')+btn(teacher?'role':'profile',teacher?'ЕС':state.learner==='Лера'?'ЛА':'СА','profile')+'</div></div>';
  $('#foot').innerHTML='<span>Демо · '+(state.lab?'Практика из двух задач':'Личный ежедневник')+'</span><div class="row">'+btn('switch',state.lab?'К ежедневнику':'Две задачи')+btn('reset',icon('reset')+'Сбросить')+'</div>';
 }
 const topLine=(label,title)=>'<div class="heading"><div><small>'+label+'</small><h1>'+title+'</h1></div>'+themeControl()+'</div>';
@@ -329,7 +337,7 @@ function home(){
  let d=state.day,list=state.lab?available():schedule[d],g=list.find(v=>v!=='t'&&status(next(v))!=='done')||list[0],id=g&&g!=='t'?next(g):'';
  let card=id?'<article class="book"><small>'+(g==='p'?'Программирование':'Алгебра')+' &nbsp; / &nbsp; 8 класс</small><h2>'+subjects[g]+'</h2><p>Решено '+done(g)+' из '+groups[g].length+' · '+(g==='p'||g==='w'?'Сдать до пятницы':'Сдать до четверга')+'</p>'+btn('go:'+id,({draft:'Продолжить',wait:'Мой ответ',fix:'Исправить',done:'Посмотреть'})[status(id)]+icon('right'),'primary')+art()+'</article>':'';
  let greeting=d===2?'Привет, '+state.learner+'!':dates[d]+', '+(14+d)+' сентября';
- return topLine(dates[d]+', '+(14+d)+' сентября',greeting)+week()+'<div class="columns"><section class="plan"><div class="between"><h3>План на день</h3>'+cat().replace('<img','<img class="cat"')+''+(d===2?'':btn('home','К сегодняшнему дню','status'))+'</div>'+(list.length?list.map(taskRow).join(''):'<p class="sub">На этот день ничего не назначено.</p>')+'</section>'+card+'</div>'
+ return topLine(dates[d]+', '+(14+d)+' сентября',greeting)+progressTeaser()+week()+'<div class="columns"><section class="plan"><div class="between"><h3>План на день</h3>'+cat().replace('<img','<img class="cat"')+''+(d===2?'':btn('home','К сегодняшнему дню','status'))+'</div>'+(list.length?list.map(taskRow).join(''):'<p class="sub">На этот день ничего не назначено.</p>')+'</section>'+card+'</div>'
 }
 
 function question(id){
@@ -369,7 +377,8 @@ const starters={
  python:'n = int(input())\ntotal = 0\n# Добавь цикл здесь\nprint(total)',
  cpp:'#include <iostream>\n\nint main() {\n    int n, total = 0;\n    std::cin >> n;\n    // Добавь цикл здесь\n    std::cout << total;\n}'
 };
-const canRun = location.origin==='http://127.0.0.1:8765';
+const integration=document.querySelector('#practice-host');
+const canRun = integration ? integration.dataset.run==='1' : location.origin==='http://127.0.0.1:8765';
 function practice(){
  const d=state.practice??={lang:'python',input:'5',...starters};
  return topLine('Программирование · Практикум','Сумма от 1 до N')+
@@ -398,7 +407,7 @@ function colour(line,lang){
 function wirePractice(){
  const d=state.practice,s=$('#source'),input=$('#stdin'),out=$('#console'),paint=$('#paint'),nums=$('#lines'),run=$('#run'),verify=$('#verify');
  s.value=d[d.lang];input.value=d.input;
- const idle=canRun?'Готово к запуску.':'В демо можно редактировать и скачать код. Запуск и проверка доступны в локальной версии с сервисом исполнения.';
+ const idle=integration&&!canRun?'Можно написать и скачать код. Запуск для учеников пока отключён.':canRun?'Готово к запуску.':'В демо можно редактировать и скачать код. Запуск и проверка доступны в локальной версии с сервисом исполнения.';
  out.textContent=idle;run.disabled=verify.disabled=!canRun;
  function sync(){paint.scrollTop=nums.scrollTop=s.scrollTop;paint.scrollLeft=s.scrollLeft}
  function render(error){
@@ -409,6 +418,7 @@ function wirePractice(){
  render();s.onscroll=sync;
  s.oninput=input.oninput=()=>{
   d[d.lang]=s.value;d.input=input.value;render();out.textContent=idle;
+  if(integration){save();return}
   $('#autosave').textContent=save()?'Сохранено':'До закрытия страницы'
  };
  s.onkeydown=e=>{
@@ -417,7 +427,7 @@ function wirePractice(){
    e.preventDefault();s.setRangeText('    ',s.selectionStart,s.selectionEnd,'end');s.oninput()
   }
  };
- for(const el of app.querySelectorAll('[data-lang]'))el.onclick=()=>{d.lang=el.dataset.lang;draw(false)};
+ for(const el of app.querySelectorAll('[data-lang]'))el.onclick=()=>{d.lang=el.dataset.lang;draw(false);if(integration)save()};
  $('#download').onclick=()=>{
   const link=document.createElement('a');link.download=d.lang==='cpp'?'main.cpp':'main.py';
   link.href=URL.createObjectURL(new Blob([s.value],{type:'text/plain'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
@@ -427,7 +437,7 @@ function wirePractice(){
   run.disabled=verify.disabled=s.readOnly=input.readOnly=true;
   out.textContent=check?'Проверяем на пяти примерах…':'Запускаем…';render();
   try{
-   const response=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(68000)});
+   const response=await fetch(integration?'/practice/run/':'/run',{method:'POST',headers:{'Content-Type':'application/json',...(integration?{'X-CSRFToken':integration.dataset.token}:{})},body:JSON.stringify(payload),signal:AbortSignal.timeout(68000)});
    const result=await response.json();out.textContent=result.message;
    if(result.line){render(result.line);s.scrollTop=Math.max(0,(result.line-3)*24);sync()}
   }catch{out.textContent='Сервис запуска недоступен. Черновик остался в редакторе.'}
@@ -435,6 +445,83 @@ function wirePractice(){
  }
  run.onclick=()=>execute(false);verify.onclick=()=>execute(true)
 }
+
+function rewardsPage(p){
+ const skins={grove:['Лесная тропа',0,'#e5e9d8','#a2b996','#466955','#fff7cc'],sky:['Голубые горы',0,'#dfeef2','#94b7c8','#446780','#ffffff'],dusk:['Абрикосовый закат',14,'#f8dec5','#e7a078','#914f46','#fff4ba'],night:['Звёздная ночь',40,'#283854','#52628b','#192c42','#f8e6ab']};
+ function landscape(key){
+  const [,,sky,hill,wood,sun]=skins[key]||skins.grove;
+  return '<svg class="scenery" aria-hidden="true" viewBox="0 0 360 112" preserveAspectRatio="xMidYMid slice"><rect width="360" height="112" fill="'+sky+'"/><circle cx="248" cy="40" r="22" fill="'+sun+'"/>'+
+   (key==='night'?'<circle cx="240" cy="34" r="19" fill="'+sky+'"/><path stroke="#fff" d="M75 24h7m-3 -3v7M155 42h5m-2 -2v5M299 13h8m-4 -4v8M201 14h6m-3 -3v6"/>':'<path d="M47 29q6 -5 12 1q5 -7 11 -3M93 19q4 -3 8 1q3 -5 8 -2" stroke="'+wood+'" fill="none"/>')+
+   '<path fill="'+hill+'" d="M0 56Q38 40 95 70T213 69T360 38V112H0Z"/><path fill="'+wood+'" d="M0 74Q55 58 164 93Q260 112 360 57V112H0Z"/>'+
+   [16,36,55,72,303,321,344,357].map((x,i)=>'<path fill="'+wood+'" transform="translate('+x+' 83) scale('+(0.5+(i*7%5)*0.16)+')" d="M-2 0v-10h-13l9-13h-6l8-12h-5l9-19 9 19h-5l8 12H6l9 13H2V0Z"/>').join('')+'</svg>'
+ }
+ const n=p.number,level=Math.floor(p.xp/100)+1;
+ const subjects={math:'Математика',info:'Информатика',code:'Программирование'};
+ const problem={math:'Вычисли 3 × '+n+' + 2.',info:'Сколько бит в '+n+' байтах?',code:'Что выведет Python?<pre>print(sum(range('+n+')))</pre>'};
+ const button=(action,value,label,disabled=false)=>'<button type="submit" name="choice" value="'+action+':'+value+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
+ const alias=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+ return '<div class="reward-grid"><div><section class="passport">'+landscape(p.skin)+'<div class="passport-info"><div class="reward-line"><h2>'+alias(p.alias)+'</h2><b>Уровень '+level+'</b></div><div class="reward-line"><span>'+p.xp+' XP</span><small>До уровня '+(level+1)+' · '+(100-p.xp%100)+' XP</small></div><progress aria-label="Прогресс уровня" max="100" value="'+p.xp%100+'"></progress><div class="reward-line"><strong>◉ '+p.coins+' мон.</strong><span>Дней подряд · '+p.streak+'</span></div></div></section>'+
+ '<section><small>Каждый день · по Москве</small><h2>Задача дня</h2><div class="disciplines">'+Object.entries(subjects).map(([k,title])=>button('subject',k,title,k===p.subject)).join('')+'</div>'+
+ (p.solved?'<p>Сегодня задача решена. Новая появится завтра!</p>':'<p>'+problem[p.subject]+'</p><div class="reward-line"><input name="answer" aria-label="Ответ" placeholder="Ответ" maxlength="10" inputmode="numeric">'+button('daily','solve','Проверить')+'</div><small>+30 XP и 12 монет за решение</small>')+
+ '<input type="hidden" name="ticket" value="'+p.day+':'+p.subject+':'+n+'"></section></div>'+
+ '<div><section><h2>Оформление</h2><p>Покупка меняет обложку. Опыт остаётся с тобой.</p><div class="covers">'+Object.entries(skins).map(([k,[title,price]])=>{
+  const cost=p.owned.includes(k)?0:price;
+  return '<div>'+landscape(k)+'<b>'+title+'</b>'+button('skin',k,p.skin===k?'Выбрано':cost?(cost>p.coins?'Цена · ':'Купить · ')+cost+' мон.':'Применить',p.skin===k||cost>p.coins)+'</div>'
+ }).join('')+'</div></section><section><h2>Рейтинг школы</h2><small>Виден участникам школы. В списке только псевдоним, обложка и опыт.</small>'+
+ p.board.map((u,i)=>'<details><summary>'+(i+1)+'. '+alias(u.alias)+(u.me?' · ты':'')+' <b>'+u.xp+' XP</b></summary>'+landscape(u.skin)+'</details>').join('')+
+ (p.board.length?'':'<p>Пока никто не участвует.</p>')+button('visible',p.visible?'no':'yes',p.visible?'Скрыть меня':'Участвовать')+'</section></div></div>'+
+ '<details class="rules"><summary>Как получать награды?</summary><p>Первый визит за день · 5 XP и 2 монеты. Принятая задача домашней работы · 20 XP и 8 монет. Задача дня · 30 XP и 12 монет один раз за день для всех предметов вместе.</p><p>Каждые 100 XP открывают новый уровень. Пропуск дня сбрасывает только серию посещений.</p></details>'
+}
+
+function demoProgress(){
+ const all=state.rewards??={};
+ const p=all[state.learner]??={alias:state.learner,xp:0,coins:0,streak:0,skin:'grove',owned:[],visible:false,subject:'math',paid:[]};
+ const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow'}).format(new Date());
+ if(!p.day||day>p.day){
+  p.streak=Date.parse(day)-Date.parse(p.day)===86400000?p.streak+1:1;
+  p.day=day;p.number=3+Math.floor(Math.random()*18);p.solved=false;p.xp+=5;p.coins+=2
+ }
+ return p
+}
+function demoAward(id,learner){
+ const p=state.rewards?.[learner];
+ if(p&&!p.paid.includes(id)){p.paid.push(id);p.xp+=20;p.coins+=8}
+}
+function progressPanel(){
+ const p=demoProgress();
+ const board=[{alias:'Сова',skin:'night',xp:125},{alias:'Лис',skin:'dusk',xp:75},{alias:'Ёж',skin:'sky',xp:25}];
+ if(p.visible)board.push({alias:p.alias,skin:p.skin,xp:p.xp,me:true});
+ board.sort((a,b)=>b.xp-a.xp);
+ return topLine('Демо · вымышленные участники','Мой профиль')+'<form id="reward-form"><div role="status" id="reward-msg"></div>'+rewardsPage({...p,board})+'</form>'
+}
+function progressTeaser(){
+ const p=demoProgress();
+ return btn('profile','Мой профиль · Ур. '+(Math.floor(p.xp/100)+1)+' · '+p.xp+' XP · '+p.coins+' мон. '+icon('right'),'secondary')
+}
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('#reward-form [name=answer]')&&e.key==='Enter'){e.preventDefault();$('#reward-form [value="daily:solve"]').click()}
+});
+document.addEventListener('submit',e=>{
+ if(e.target.id!=='reward-form')return;
+ e.preventDefault();
+ const [action,value]=(e.submitter?.value||'').split(':'),p=demoProgress();
+ let msg='Изменения сохранены.';
+ if(action==='subject')p.subject=value;
+ if(action==='visible')p.visible=value==='yes';
+ if(action==='daily'){
+  const n=p.number,correct={math:n*3+2,code:n*(n-1)/2,info:n*8}[p.subject];
+  if(e.target.elements.ticket.value!==p.day+':'+p.subject+':'+n)msg='Задача обновилась.';
+  else if(!p.solved&&e.target.elements.answer.value.trim()===String(correct)){
+   p.solved=true;p.xp+=30;p.coins+=12;msg='Верно! +30 XP и 12 монет.'
+  }else msg='Пока не получилось. Попробуй ещё раз.'
+ }
+ if(action==='skin'){
+  const price=p.owned.includes(value)?0:({grove:0,sky:0,dusk:14,night:40})[value];
+  if(price<=p.coins){p.coins-=price;if(price)p.owned.push(value);p.skin=value}
+ }
+ draw(false);$('#reward-msg').textContent=msg;
+ if(action==='daily')$('#reward-msg').scrollIntoView({block:'nearest'})
+})
 
 function closeThemes(){
  document.querySelector('.theme-list')?.remove();
@@ -456,10 +543,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.theme-list')){e
 let layoutWidth=innerWidth;window.addEventListener('resize',()=>{if(layoutWidth!==innerWidth)closeThemes();layoutWidth=innerWidth});
 function draw(scroll=true){
  closeThemes();
+ if(!state.teacher&&state.view!=="landing")demoProgress();
  seed();document.documentElement.dataset.theme=theme;head();
  const page=state.view==='landing';
- app.innerHTML=(page||state.view==='home'&&!state.teacher?lights():'')+(page?landing():state.teacher?queue():state.view==='calendar'?calendar():state.view==='home'?home():state.view==='all'?topLine('8 класс','Мои задания')+'<section class="plan" style="margin-top:32px">'+(available().map(taskRow).join('')||'Назначенных работ нет.')+'</section>':state.view==='practice'?practice():solve());
- document.title=(page?'Главная':state.teacher?'Проверка':({practice:'Практикум',home:'Сегодня',all:'Мои задания',calendar:'Календарь'})[state.view]||subjects[state.id[0]])+' — '+brand;
+ app.innerHTML=(page||state.view==='home'&&!state.teacher?lights():'')+(page?landing():state.teacher?queue():state.view==='calendar'?calendar():state.view==='home'?home():state.view==='all'?topLine('8 класс','Мои задания')+'<section class="plan" style="margin-top:32px">'+(available().map(taskRow).join('')||'Назначенных работ нет.')+'</section>':state.view==='profile'?progressPanel():state.view==='practice'?practice():solve());
+ document.title=(page?'Главная':state.teacher?'Проверка':({profile:'Мой профиль',practice:'Практикум',home:'Сегодня',all:'Мои задания',calendar:'Календарь'})[state.view]||subjects[state.id[0]])+' — '+brand;
  if($('#source'))wirePractice();
  save();if(scroll)window.scrollTo(0,0)
 }
@@ -476,6 +564,7 @@ document.addEventListener('click',e=>{
  const j=job(state.id);
  switch(a){
  case 'close':return;
+ case 'profile':state.view='profile';break;
  case 'practice':state.view='practice';break;
  case 'role':role();return;
  case 'lesson':popup('Математика','<p>'+dates[state.day]+', '+(14+state.day)+' сентября · 17:00 мск</p><p>Подготовь тетрадь и запиши вопросы по домашней работе.</p>');return;
@@ -517,10 +606,12 @@ document.addEventListener('click',e=>{
  value+='\n'+probes.map((q,i)=>q+' — '+j['q'+i]).join('\n')
  }
  const auto=state.id!=='b2';
+ if(auto)demoAward(state.id,state.learner);
  j.attempts.push({value,photo:j.photo,auto,state:auto?'done':'wait',note:auto?'Верно! Ответ принят.':''});break}
  case 'accept':case 'return':{
  let id=selected();if(!id)return;let rec=job(id),note=rec.comment.trim();
  if(a==='return'&&!note){$('#error').textContent='Напиши, что нужно исправить.';return}
+ if(a==='accept')demoAward(id,'Саша');
  state.id=id;last(id).state=a==='accept'?'done':'fix';last(id).note=note;rec.comment='';state.teacher=false;state.learner='Саша';state.view='solve';break}
  case 'reset':popup('Сбросить демо?','<p>Черновики, попытки и комментарии этого демо будут удалены. Оформление сохранится.</p><div class="row">'+btn('close','Отмена','secondary')+btn('clear','Сбросить демо','primary')+'</div>');return;
  case 'clear':state={...initial(),view:'home',joined:true,reverse:state.reverse};break
