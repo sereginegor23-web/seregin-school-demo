@@ -154,7 +154,7 @@ summary{cursor:pointer;padding:12px 0;color:var(--green);font-weight:600}
 @media(max-width:850px){.reward-grid{grid-template-columns:minmax(0,1fr);gap:14px}.reward-grid section,.rules{padding:16px}.covers{gap:10px}.reward-grid .scenery{height:76px}.passport>.scenery{height:116px}.reward-grid h2{font-size:24px}}
 .reward-grid .identity{margin:-44px 20px -20px;position:relative;width:max-content}
 .reward-grid .animal{display:block;width:86px;height:86px;border:5px solid #fff9eb;border-radius:50%;box-shadow:0 2px 6px #28211622}
-.reward-grid .animal.leaf{border:6px double #36715d;background:#eeedcc}.reward-grid .animal.gold{background:#ffdf80;border:7px double #99611e;outline:2px solid #ffdc72}
+.reward-grid .animal.frame-leaf{border:6px double #36715d;background:#eeedcc}.reward-grid .animal.frame-gold{background:#ffdf80;border:7px double #99611e;outline:2px solid #ffdc72}
 .animals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.reward-grid .animals button{display:grid;justify-items:center;gap:4px;padding:8px 0;background:var(--page);color:var(--green);border:2px solid transparent;border-radius:16px}
 .reward-grid .animals button:disabled{border-color:var(--green);background:var(--soft)}.reward-grid .animals .animal{width:min(54px,12vw);height:auto;border:0}
 .closet h3{margin:18px 0 0}.closet small{display:block;margin-top:8px}.closet .level-1 button[value="frame:gold"]:disabled:not(:only-child){background:var(--soft);color:var(--green)}
@@ -485,7 +485,7 @@ function rewardsPage(p){
   const face=animal==='owl'?'<g fill="#fff4dd"><circle cx="35" cy="53" r="18"/><circle cx="65" cy="53" r="18"/></g><path fill="#edab50" d="M43 61L50 73L57 61Z"/>':
    (animal==='fox'?'<path fill="#fff4da" d="M15 54Q40 52 50 68Q60 52 85 54Q77 83 50 83T15 54"/>':'')+
    '<path d="M46 63H54L50 67ZM50 67Q44 75 40 68M50 67Q56 75 60 68" stroke="#382f2a" stroke-width="2.7" fill="none" stroke-linecap="round"/>';
-  return '<svg class="animal '+frame+'" viewBox="0 0 100 100" role="img" aria-label="'+animals[animal]+'"><circle cx="50" cy="50" r="50" fill="'+bg+'"/><g fill="'+fur+'"><path d="'+ears+'"/><ellipse cx="50" cy="56" rx="36" ry="29"/></g>'+face+
+  return '<svg class="animal frame-'+frame+'" viewBox="0 0 100 100" role="img" aria-label="'+animals[animal]+'"><circle cx="50" cy="50" r="50" fill="'+bg+'"/><g fill="'+fur+'"><path d="'+ears+'"/><ellipse cx="50" cy="56" rx="36" ry="29"/></g>'+face+
    (animal==='cat'?'<path stroke="#a8642f" stroke-width="4" stroke-linecap="round" d="M40 30l2 7M50 28v9M60 30l-2 7M8 57l15 4M8 69l15-3M92 57l-15 4M92 69l-15-3"/>':'')+
    [34,66].map(x=>'<circle cx="'+x+'" cy="54" r="'+(animal==='owl'?9:5)+'" fill="#382f2a"/><circle cx="'+(x+1)+'" cy="52" r="1.7" fill="white"/>').join('')+'</svg>'
  }
